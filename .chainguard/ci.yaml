@@ -1,0 +1,60 @@
+version: 1
+environment:
+  packages: [git, python-3.13, py3.13-pip, nodejs-22, npm]
+checks:
+  fix-install:
+    description: RedFirst install (fix)
+    timeout: 15m
+    when:
+      expr: 'context.github.pull_request.title.matches("(?i)^fix") || context.github.pull_request.head_ref.startsWith("fix/")'
+    script: |
+      set -eu
+      d=$(mktemp -d)
+      git show "$CHAINGUARD_BASE_REVISION:.redfirst/check.py" > "$d/check.py"
+      python3 -I -S "$d/check.py" install fix
+    network:
+      egress: [pypi.org, files.pythonhosted.org, registry.npmjs.org]
+    outputs:
+      deps:
+        path: rf-deps
+  fix-verify:
+    description: RedFirst verify (fix)
+    timeout: 15m
+    when:
+      expr: 'context.github.pull_request.title.matches("(?i)^fix") || context.github.pull_request.head_ref.startsWith("fix/")'
+    script: |
+      set -eu
+      d=$(mktemp -d)
+      git show "$CHAINGUARD_BASE_REVISION:.redfirst/check.py" > "$d/check.py"
+      python3 -I -S "$d/check.py" verify fix
+    inputs:
+      - path: rf-deps
+        from: {check: fix-install, output: deps}
+  commits-install:
+    description: RedFirst install (commits)
+    timeout: 15m
+    when:
+      expr: '!(context.github.pull_request.title.matches("(?i)^fix") || context.github.pull_request.head_ref.startsWith("fix/"))'
+    script: |
+      set -eu
+      d=$(mktemp -d)
+      git show "$CHAINGUARD_BASE_REVISION:.redfirst/check.py" > "$d/check.py"
+      python3 -I -S "$d/check.py" install commits
+    network:
+      egress: [pypi.org, files.pythonhosted.org, registry.npmjs.org]
+    outputs:
+      deps:
+        path: rf-deps
+  commits-verify:
+    description: RedFirst verify (commits)
+    timeout: 15m
+    when:
+      expr: '!(context.github.pull_request.title.matches("(?i)^fix") || context.github.pull_request.head_ref.startsWith("fix/"))'
+    script: |
+      set -eu
+      d=$(mktemp -d)
+      git show "$CHAINGUARD_BASE_REVISION:.redfirst/check.py" > "$d/check.py"
+      python3 -I -S "$d/check.py" verify commits
+    inputs:
+      - path: rf-deps
+        from: {check: commits-install, output: deps}

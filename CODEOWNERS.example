@@ -1,0 +1,21 @@
+# Merge these rules at the end of .github/CODEOWNERS. Substitute your real team.
+/.chainguard/ @your-org/redfirst-maintainers
+/.redfirst/ @your-org/redfirst-maintainers
+/.github/CODEOWNERS @your-org/redfirst-maintainers
+conftest.py @your-org/redfirst-maintainers
+pytest.ini @your-org/redfirst-maintainers
+pyproject.toml @your-org/redfirst-maintainers
+setup.cfg @your-org/redfirst-maintainers
+tox.ini @your-org/redfirst-maintainers
+jest.* @your-org/redfirst-maintainers
+vite.* @your-org/redfirst-maintainers
+vitest.* @your-org/redfirst-maintainers
+tsconfig.* @your-org/redfirst-maintainers
+babel.* @your-org/redfirst-maintainers
+.npmrc @your-org/redfirst-maintainers
+package.json @your-org/redfirst-maintainers
+*lock.json @your-org/redfirst-maintainers
+*.lock @your-org/redfirst-maintainers
+*lock.yaml @your-org/redfirst-maintainers
+requirements*.txt @your-org/redfirst-maintainers
+.gitattributes @your-org/redfirst-maintainers

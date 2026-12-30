@@ -1,0 +1,112 @@
+workflow ci (.chainguard/ci.yaml)
+ok: the document lowers
+ok py install
+ok py useless
+::error file=test_calc.py,line=3,title=RedFirst::test_add - new test passed on base. Add a regression assertion that fails on base and passes on the fix.
+::error file=test_calc.py,line=1,title=RedFirst::suite - No test demonstrated the regression. Add a regression assertion that fails on base and passes on the fix.
+::sandbox-summary::
+### RedFirst FAIL - 0 proof(s), 1 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| test_calc.py:3 test_add | pass / pass | pass / pass | new test passed on base |
+::end-sandbox-summary::
+ok py corrected
+::sandbox-summary::
+### RedFirst PASS - 1 proof(s), 0 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| test_calc.py:3 test_add | assertion / assertion | pass / pass | proof |
+::end-sandbox-summary::
+ok py modified
+ok py nonfix
+ok py metadata
+ok py docs
+ok py missing
+ok py noop
+ok py params
+ok py mixed
+ok py changed-pass
+ok py red
+ok py skip
+ok py syntax
+ok py import
+ok py timeout
+ok py flood
+ok py spoof
+ok py env
+ok py path
+ok py unexpected
+ok py expected
+ok py crash
+ok py flaky
+ok py .chainguard/extra.yaml
+ok py .redfirst/policy.json
+ok py conftest.py
+ok py jest.config.js
+ok py package-lock.json
+ok py requirements.lock
+ok py symlink
+32 checks passed
+workflow ci (.chainguard/ci.yaml)
+ok: the document lowers
+ok jest install
+ok jest useless
+::error file=calc.test.js,line=3,title=RedFirst::addition - new test passed on base. Add a regression assertion that fails on base and passes on the fix.
+::error file=calc.test.js,line=1,title=RedFirst::suite - No test demonstrated the regression. Add a regression assertion that fails on base and passes on the fix.
+::sandbox-summary::
+### RedFirst FAIL - 0 proof(s), 1 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| calc.test.js:3 addition | pass / pass | pass / pass | new test passed on base |
+::end-sandbox-summary::
+ok jest corrected
+::sandbox-summary::
+### RedFirst PASS - 1 proof(s), 0 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| calc.test.js:3 addition | assertion / assertion | pass / pass | proof |
+::end-sandbox-summary::
+ok jest modified
+ok jest skip
+ok jest print
+ok jest hostile-title
+ok jest exception-js
+ok jest secret-js
+ok jest broken-js
+ok jest import-js
+ok jest bad-js
+12 checks passed
+workflow ci (.chainguard/ci.yaml)
+ok: the document lowers
+ok vitest install
+ok vitest useless
+::error file=calc.test.js,line=3,title=RedFirst::addition - new test passed on base. Add a regression assertion that fails on base and passes on the fix.
+::error file=calc.test.js,line=1,title=RedFirst::suite - No test demonstrated the regression. Add a regression assertion that fails on base and passes on the fix.
+::sandbox-summary::
+### RedFirst FAIL - 0 proof(s), 1 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| calc.test.js:3 addition | pass / pass | pass / pass | new test passed on base |
+::end-sandbox-summary::
+ok vitest corrected
+::sandbox-summary::
+### RedFirst PASS - 1 proof(s), 0 blocking finding(s)
+| File and test | Base 1 / 2 | PR 1 / 2 | Verdict |
+|---|---|---|---|
+| calc.test.js:3 addition | assertion / assertion | pass / pass | proof |
+::end-sandbox-summary::
+ok vitest modified
+ok vitest skip
+ok vitest print
+ok vitest hostile-title
+ok vitest exception-js
+ok vitest secret-js
+ok vitest broken-js
+ok vitest import-js
+ok vitest bad-js
+12 checks passed
+ok fix-install base-loaded script and skip reason
+ok fix-verify base-loaded script and skip reason
+ok commits-install base-loaded script and skip reason
+ok commits-verify base-loaded script and skip reason
+8 CEL routing scenarios passed
